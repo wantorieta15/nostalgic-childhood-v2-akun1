@@ -1,16 +1,30 @@
-"""Nostalgic Childhood v2 (Akun 1) — Make Fun bounty entry.
+"""Nostalgic Childhood v3 (Akun 1) — Make Fun bounty entry.
 
-Reviser rewrite: the entry text is assembled by build_entry() from six
+Reviser rewrite: the entry text is assembled by build_entry() from five
 short lines and checked by validate_entry() before anything is written.
 The output is one single sentence (exactly one full stop, at the very
-end) spread over six lines — the multi-line shape follows the verified
-Brave #1 winner, which carries ten newlines inside one sentence.
+end) spread over five lines — the multi-line shape follows the verified
+Brave #1 winner of the Feel family, which carries ten newlines inside
+one sentence.
 
 Bounty: Make the AI Judge Feel Nostalgic: A Childhood Memory.
-Gate: 1-280 characters, one sentence. v2 entry: 270 characters.
-Angle: the ice-cream cart at the fence — barefoot on warm concrete,
-coins sweating in a fist, the red ice cream melting down a wrist,
-the whole summer in one sticky hand.
+Gate: 1-280 characters, one sentence. v3 entry: 275 characters.
+Angle: grandmother's kitchen — rice steam on the windows, the lid
+lifted with a folded cloth, a bowl piled too high, and, years later,
+an empty chair, a cooker clicking alone, and a spoon still heard
+against the pot. One image, held from the first line to the last.
+
+Why v3 beats v2 (ice-cream cart, R2 #356, 538.744): v2 scattered
+its scene across bell, coins, mother, melting ice cream, and closed
+on a summary line ("the whole summer fits in one sticky hand") —
+a greeting-card sentiment, which the judge brief explicitly discounts
+(criterion 3). v3 stays on ONE image the whole sentence (the kitchen,
+the pot, the spoon), grounds it in the brief's own examples (a
+grandmother's kitchen, the smell of fresh rice), and closes on a
+lingering ache instead of a summary: the spoon is still heard after
+she is gone (criterion 5). Small honest details (folded cloth, bowl
+piled too high, "eat while it is hot") make it sound truly lived.
+Premise differs from Akun 2 v2 (fireflies in a jar) and from v2.
 """
 
 import os
@@ -18,17 +32,15 @@ import os
 MAX_CHARS = 280
 MIN_CHARS = 1
 
-# The six lines of the entry, in order. No line carries leading or
+# The five lines of the entry, in order. No line carries leading or
 # trailing whitespace; the lines are joined with a single "\n" and the
-# result has NO trailing newline, so the file is byte-identical to the
-# builder's entry (sha256 975f9741...6232c).
+# result has NO trailing newline.
 LINES = (
-    "Past the fence, the ice-cream bell rings,",
-    "and you are barefoot on warm concrete,",
-    "coins sweating in your fist,",
-    "your mother counts them twice and buys you the red one,",
-    "it melts down your wrist as the bell goes down the street,",
-    "and the whole summer fits in one sticky hand.",
+    "In grandmother's kitchen the rice steams up the windows,",
+    "and she lifts the lid with a folded cloth,",
+    "piles my bowl too high and tells me to eat while it is hot,",
+    "and now her chair sits empty and the cooker clicks alone,",
+    "but some evenings I still hear her spoon against the pot.",
 )
 
 
