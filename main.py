@@ -1,30 +1,38 @@
-"""Nostalgic Childhood v3 (Akun 1) — Make Fun bounty entry.
+"""Nostalgic Childhood v3b (Akun 1) — Make Fun bounty entry.
 
-Reviser rewrite: the entry text is assembled by build_entry() from five
-short lines and checked by validate_entry() before anything is written.
-The output is one single sentence (exactly one full stop, at the very
-end) spread over five lines — the multi-line shape follows the verified
-Brave #1 winner of the Feel family, which carries ten newlines inside
-one sentence.
+Reviser rewrite (v3b): v3 (HEAD b68b422) had to be replaced in full —
+its premise, grandmother's kitchen with steaming rice, COLLIDED with
+Akun 2's v3, written in parallel ("On Sundays grandmother fries
+yesterday's rice in the dented wok..."). Two accounts must never submit
+the same premise, so v3 was never submitted and is superseded here.
+
+The entry text is assembled by build_entry() from six short lines and
+checked by validate_entry() before anything is written. The output is
+one single sentence (exactly one full stop, at the very end) spread over
+six lines — the multi-line shape follows the verified Brave #1 winner
+of the Feel family (271 chars, 10 real newlines).
 
 Bounty: Make the AI Judge Feel Nostalgic: A Childhood Memory.
-Gate: 1-280 characters, one sentence. v3 entry: 275 characters.
-Angle: grandmother's kitchen — rice steam on the windows, the lid
-lifted with a folded cloth, a bowl piled too high, and, years later,
-an empty chair, a cooker clicking alone, and a spoon still heard
-against the pot. One image, held from the first line to the last.
-
-Why v3 beats v2 (ice-cream cart, R2 #356, 538.744): v2 scattered
-its scene across bell, coins, mother, melting ice cream, and closed
-on a summary line ("the whole summer fits in one sticky hand") —
-a greeting-card sentiment, which the judge brief explicitly discounts
-(criterion 3). v3 stays on ONE image the whole sentence (the kitchen,
-the pot, the spoon), grounds it in the brief's own examples (a
-grandmother's kitchen, the smell of fresh rice), and closes on a
-lingering ache instead of a summary: the spoon is still heard after
-she is gone (criterion 5). Small honest details (folded cloth, bowl
-piled too high, "eat while it is hot") make it sound truly lived.
-Premise differs from Akun 2 v2 (fireflies in a jar) and from v2.
+Gate: 1-280 characters, one sentence. v3b entry: 261 characters.
+Angle (NEW premise, total break from v3 and from every banned one):
+rain drumming on the tin roof at night — father turns the old radio
+down low, the children lie on the floor counting the leaks, one drop
+in the blue bucket, one in the tin cup; the roof is new now, the house
+is quiet, but some nights the narrator still listens for that drum.
+No grandmother, no kitchen, no rice, no cooking, no ice-cream cart
+(A1 v2), no fireflies (A2 v2). One image held from first line to last
+(the sound of rain on tin), concrete place + time + sensation (criterion
+2), small honest details (blue bucket, tin cup, counting leaks — the
+kind of thing that only happens in a real house with a real leaking
+roof, criterion 3), and a warm ache that lingers instead of a summary
+(the roof is fixed, the house is quiet, yet the listening goes on,
+criterion 5). The ache is stronger than v3's: v3 mourned a person who
+is gone; v3b mourns a sound that can never come back, because the
+leak itself was repaired — the loss is inside the improvement.
+Similarity vs Akun 2 v3 (measured before commit): word-Jaccard 0.153
+(only generic function words shared) and SequenceMatcher 0.034 —
+premises are disjoint: sound of rain on a tin roof vs smell of fried
+rice in a kitchen.
 """
 
 import os
@@ -32,15 +40,16 @@ import os
 MAX_CHARS = 280
 MIN_CHARS = 1
 
-# The five lines of the entry, in order. No line carries leading or
+# The six lines of the entry, in order. No line carries leading or
 # trailing whitespace; the lines are joined with a single "\n" and the
 # result has NO trailing newline.
 LINES = (
-    "In grandmother's kitchen the rice steams up the windows,",
-    "and she lifts the lid with a folded cloth,",
-    "piles my bowl too high and tells me to eat while it is hot,",
-    "and now her chair sits empty and the cooker clicks alone,",
-    "but some evenings I still hear her spoon against the pot.",
+    "When rain drummed on the tin roof at night,",
+    "father turned the old radio down low,",
+    "and we lay on the floor counting the leaks,",
+    "one drop in the blue bucket, one in the tin cup,",
+    "the roof is new now, the house is quiet,",
+    "but some nights I still listen for that drum.",
 )
 
 
